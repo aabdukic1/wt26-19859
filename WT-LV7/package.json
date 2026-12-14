@@ -1,0 +1,20 @@
+{
+  "name": "wt-lv7-express",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web tehnologije – LV7, prvi dio. Imenik, ponude i procjena aktivnosti.",
+  "scripts": {
+    "start": "node pokreni.js",
+    "zadatak1": "node zadatak1/server.js",
+    "zadatak2": "node zadatak2/server.js",
+    "greska": "node zadatak2/pocetna.js",
+    "zadatak3": "node zadatak3/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}

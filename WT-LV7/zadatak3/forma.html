@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procjena aktivnosti</title>
+  <link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+  <main>
+    <p class="oznaka">WT &nbsp; / &nbsp; 03 &nbsp; Aktivnosti</p>
+    <h1>Procjena aktivnosti</h1>
+    <p>Aktivnost kraća od 30 minuta je kratka. Ako traje 30 minuta ili duže, označava se kao duga.</p>
+    <form method="post" action="/procjena">
+      <label>Naziv aktivnosti<input name="naziv" placeholder="Šetnja" required></label>
+      <label>Trajanje u minutama<input name="trajanje" type="number" min="0" step="any" placeholder="15" required></label>
+      <button type="submit">Prikaži procjenu</button>
+    </form>
+  </main>
+</body>
+</html>

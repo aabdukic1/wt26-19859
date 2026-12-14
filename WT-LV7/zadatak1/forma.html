@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novi kontakt | Imenik</title>
+  <link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+  <main>
+    <p class="oznaka">WT &nbsp; / &nbsp; 01 &nbsp; Imenik</p>
+    <h1>Novi kontakt</h1>
+    <p>Unesi podatke za sva četiri polja. Nakon spremanja vidjet ćeš cijeli imenik.</p>
+    <!-- action="/" šalje podatke na korijen istog servera. -->
+    <form action="/" method="post">
+      <div class="red">
+        <label>Ime<input name="ime" autocomplete="given-name" placeholder="Ema" required></label>
+        <label>Prezime<input name="prezime" autocomplete="family-name" placeholder="Hadžić" required></label>
+      </div>
+      <label>Adresa<input name="adresa" autocomplete="street-address" placeholder="Zmaja od Bosne 8, Sarajevo" required></label>
+      <label>Broj telefona<input type="tel" name="broj_telefona" autocomplete="tel" placeholder="061 000 111" required></label>
+      <button type="submit">Spremi i prikaži imenik</button>
+    </form>
+  </main>
+</body>
+</html>
