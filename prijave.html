@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Javni pregled prijava</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f1f6f6;
+            color: #193443;
+            font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+        }
+        main {
+            max-width: 680px;
+            margin: 8vh auto;
+            padding: 0 20px;
+        }
+        h1 { font-size: clamp(24px, 5vw, 32px); letter-spacing: -0.8px; }
+        h1::before {
+            content: "";
+            display: block;
+            width: 48px;
+            height: 5px;
+            background: #088478;
+            margin-bottom: 14px;
+        }
+        table {
+            width: 100%;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 20px #163b4410;
+        }
+        th, td { text-align: left; padding: 16px 20px; overflow-wrap: anywhere; }
+        th { background: #164950; color: white; font-size: 15px; }
+        tr + tr td { border-top: 1px solid #dce8e8; }
+        th:first-child, td:first-child { width: 12%; text-align: center; white-space: nowrap; }
+        td:first-child { color: #087065; font-weight: bold; }
+        @media (max-width: 500px) {
+            th, td { padding: 14px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Javni pregled prijava</h1>
+        <p id="poruka" role="status">Učitavanje prijava…</p>
+        <table id="tabela" hidden>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Naziv prijave</th>
+                </tr>
+            </thead>
+            <tbody id="prijave"></tbody>
+        </table>
+    </main>
+
+    <script>
+        async function prikaziPrijave() {
+            const poruka = document.getElementById('poruka');
+            const tijelo = document.getElementById('prijave');
+
+            try {
+                const odgovor = await fetch('/prijave');
+                if (!odgovor.ok) {
+                    throw new Error('Greška pri dohvatanju prijava.');
+                }
+
+                const prijave = await odgovor.json();
+                if (prijave.length === 0) {
+                    poruka.textContent = 'Nema prijava za prikaz.';
+                    return;
+                }
+
+                for (const prijava of prijave) {
+                    const red = tijelo.insertRow();
+                    red.insertCell().textContent = prijava.id;
+                    red.insertCell().textContent = prijava.naziv;
+                }
+                poruka.hidden = true;
+                document.getElementById('tabela').hidden = false;
+            } catch (greska) {
+                poruka.textContent = 'Prijave se trenutno ne mogu učitati.';
+            }
+        }
+
+        prikaziPrijave();
+    </script>
+</body>
+</html>
